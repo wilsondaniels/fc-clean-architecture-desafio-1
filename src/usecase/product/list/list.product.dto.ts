@@ -1,9 +1,11 @@
-export interface InputListProductDto {}
+export interface InputListProductDto {} // tslint:disable-line
+
+type Product = {
+  id: string;
+  name: string;
+  price: number;
+};
 
 export interface OutputListProductDto {
-  products: {
-    id: string;
-    name: string;
-    price: number;
-  }[];
+  products: Product[];
 }

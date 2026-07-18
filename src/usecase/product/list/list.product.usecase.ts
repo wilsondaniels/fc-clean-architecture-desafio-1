@@ -12,13 +12,13 @@ export default class ListProductUseCase {
     this.productRepository = productRepository;
   }
 
-  async execute(input: InputListProductDto): Promise<OutputListProductDto> {
+  async execute(input: InputListProductDto): Promise<OutputListProductDto> { // tslint:disable-line
     const products = await this.productRepository.findAll();
     return OutputMapper.toOutput(products);
   }
 }
 
-class OutputMapper {
+class OutputMapper { // tslint:disable-line
   static toOutput(products: Product[]): OutputListProductDto {
     return {
       products: products.map((product) => ({
